@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Users · {{ app_name }}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Users</h1>
+<p class="text-body-secondary">
+  Team members who have signed in. There are currently
+  <strong>{{ live_secret_count }}</strong> live secret(s) across all users.
+</p>
+
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr><th>Email</th><th>Name</th><th>Provider</th><th>Role</th><th>Last login</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.email }}</td>
+      <td>{{ u.name or '—' }}</td>
+      <td><span class="badge text-bg-light">{{ u.auth_provider }}</span></td>
+      <td>
+        {% if u.is_admin %}<span class="badge text-bg-warning">admin</span>
+        {% else %}<span class="badge text-bg-secondary">member</span>{% endif %}
+      </td>
+      <td class="small">{{ u.last_login_at.strftime('%Y-%m-%d %H:%M UTC') if u.last_login_at else '—' }}</td>
+      <td class="text-end">
+        <form method="post" action="{{ url_for('admin.set_role', user_id=u.id) }}" class="d-inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% if u.is_admin %}
+            <input type="hidden" name="role" value="member">
+            <button class="btn btn-sm btn-outline-secondary">Make member</button>
+          {% else %}
+            <input type="hidden" name="role" value="admin">
+            <button class="btn btn-sm btn-outline-warning">Make admin</button>
+          {% endif %}
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

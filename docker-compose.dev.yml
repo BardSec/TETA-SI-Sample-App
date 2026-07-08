@@ -1,0 +1,17 @@
+# Development override: hot reload, source mount, exposed DB port, http cookies.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+services:
+  app:
+    environment:
+      FLASK_DEBUG: "1"
+      SESSION_COOKIE_SECURE: "false"
+      PREFERRED_URL_SCHEME: "http"
+    volumes:
+      - .:/app
+    command: ["sh", "-c", "flask --app wsgi db upgrade && flask --app wsgi run --host 0.0.0.0 --port 5000 --debug"]
+    # Override the image ENTRYPOINT so the dev command above runs directly.
+    entrypoint: []
+
+  db:
+    ports:
+      - "5432:5432"

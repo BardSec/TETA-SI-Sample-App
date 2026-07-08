@@ -1,0 +1,8 @@
+Single-database configuration for Flask-Migrate / Alembic.
+
+Common commands:
+    flask db upgrade                 # apply all migrations
+    flask db migrate -m "message"    # autogenerate a new migration from model changes
+    flask db downgrade -1            # roll back one revision
+
+The container entrypoint runs `flask db upgrade` automatically on startup.

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6 text-center py-5">
+    <div class="display-1 text-body-secondary">{{ code }}</div>
+    <p class="lead">{{ message }}</p>
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary mt-2">Go home</a>
+  </div>
+</div>
+{% endblock %}

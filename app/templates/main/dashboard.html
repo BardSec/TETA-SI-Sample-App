@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}My Secrets · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">My Secrets</h1>
+  <a href="{{ url_for('secrets.create') }}" class="btn btn-primary">+ New secret</a>
+</div>
+
+<p class="text-body-secondary">
+  These are secrets you created that are still live. The share links are shown only
+  once at creation — for security, they can't be retrieved again here.
+</p>
+
+{% if not secrets %}
+<div class="card"><div class="card-body text-center text-body-secondary py-5">
+  You haven't created any secrets yet.
+  <div class="mt-3"><a href="{{ url_for('secrets.create') }}" class="btn btn-outline-primary">Create your first secret</a></div>
+</div></div>
+{% else %}
+<div class="table-responsive">
+<table class="table align-middle">
+  <thead><tr>
+    <th>Label</th><th>Created</th><th>Expires</th><th>Views</th><th>Passphrase</th><th></th>
+  </tr></thead>
+  <tbody>
+  {% for s in secrets %}
+    <tr>
+      <td>{{ s.label or "—" }}<br><code class="small text-body-secondary">{{ s.id[:8] }}…</code></td>
+      <td class="small">{{ s.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</td>
+      <td class="small">
+        {% if s.is_expired %}<span class="badge text-bg-secondary">expired</span>
+        {% else %}{{ s.expires_at.strftime('%Y-%m-%d %H:%M UTC') }}{% endif %}
+      </td>
+      <td class="small">
+        {{ s.view_count }}{% if s.max_views %} / {{ s.max_views }}{% else %} / ∞{% endif %}
+      </td>
+      <td>{% if s.has_passphrase %}<span class="badge text-bg-info">yes</span>{% else %}—{% endif %}</td>
+      <td class="text-end">
+        <form method="post" action="{{ url_for('secrets.delete', secret_id=s.id) }}"
+              onsubmit="return confirm('Permanently delete this secret?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

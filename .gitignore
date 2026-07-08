@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment / secrets
+.env
+*.env
+!.env.example
+
+# Flask-Session file store
+flask_session/
+/tmp/teta-sessions/
+
+# Project work logs (personal, per global conventions)
+sessions.md
+wins.md
+futureplans.md
+shipped.md
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

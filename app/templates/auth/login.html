@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Sign in · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-1">Sign in</h1>
+        <p class="text-body-secondary">Team members sign in to create and share secrets.</p>
+
+        {% if google_enabled %}
+        <a class="btn btn-outline-dark w-100 mb-2"
+           href="{{ url_for('auth.sso_login', provider='google', next=next) }}">
+          Continue with Google Workspace
+        </a>
+        {% endif %}
+        {% if microsoft_enabled %}
+        <a class="btn btn-outline-primary w-100 mb-2"
+           href="{{ url_for('auth.sso_login', provider='microsoft', next=next) }}">
+          Continue with Microsoft
+        </a>
+        {% endif %}
+
+        {% if dev_login_enabled %}
+        <div class="alert alert-warning small mt-2">
+          <strong>Dev login</strong> — no SSO provider is configured. Anyone can sign in
+          with just an email. Configure Google or Microsoft SSO before production use.
+        </div>
+        <form method="post" action="{{ url_for('auth.dev_login') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ next }}">
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required
+                   placeholder="you@district.org">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Name (optional)</label>
+            <input type="text" name="name" class="form-control" placeholder="Jane Tech">
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Sign in</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

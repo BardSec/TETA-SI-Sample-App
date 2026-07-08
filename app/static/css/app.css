@@ -1,0 +1,10 @@
+/* Small overrides on top of Bootstrap 5. */
+body { background-color: var(--bs-body-bg); }
+
+.navbar-brand { letter-spacing: 0.2px; }
+
+code { font-size: 0.85em; }
+
+textarea.font-monospace { font-size: 0.9rem; }
+
+footer { font-size: 0.85rem; }

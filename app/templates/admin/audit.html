@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Audit log · {{ app_name }}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Audit log</h1>
+<p class="text-body-secondary">
+  Metadata only — who did what, when. Secret contents are never recorded and cannot be
+  reconstructed from this log.
+</p>
+
+<div class="table-responsive">
+<table class="table table-sm align-middle">
+  <thead><tr>
+    <th>Time (UTC)</th><th>Action</th><th>Actor</th><th>Secret</th><th>Detail</th><th>IP</th>
+  </tr></thead>
+  <tbody>
+  {% for e in entries %}
+    <tr>
+      <td class="small text-nowrap">{{ e.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      <td>
+        {% set colors = {'create':'primary','view':'success','burn':'danger','denied':'warning','expire_purge':'secondary'} %}
+        <span class="badge text-bg-{{ colors.get(e.action, 'secondary') }}">{{ e.action }}</span>
+      </td>
+      <td class="small">{{ e.actor_email or 'anonymous' }}</td>
+      <td class="small"><code>{{ e.secret_id[:8] ~ '…' if e.secret_id else '—' }}</code></td>
+      <td class="small">{{ e.detail or '' }}</td>
+      <td class="small text-body-secondary">{{ e.ip_address or '' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-center text-body-secondary py-4">No activity yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}
